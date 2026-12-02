@@ -126,12 +126,12 @@ const AcademicHierarchy = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-main-text">Academic Curriculum Tree</h2>
           <p className="text-sm text-secondary-text">Structured Units, Modules, Lessons, and Formative Assessments</p>
         </div>
-        <span className="text-xs font-semibold text-secondary-text bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs">
+        <span className="text-xs font-semibold text-secondary-text bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs self-start sm:self-auto">
           6 Units • 23 Modules • Deterministic Progression
         </span>
       </div>
@@ -154,14 +154,14 @@ const AcademicHierarchy = ({
               {/* Unit Header */}
               <div 
                 onClick={() => toggleUnit(unit.id)}
-                className="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50/80 rounded-t-2xl transition-colors"
+                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 rounded-t-2xl transition-colors"
               >
-                <div className="flex items-center gap-4">
-                  <button className="text-slate-400 hover:text-slate-600 transition-colors">
+                <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                  <button className="text-slate-400 hover:text-slate-600 transition-colors shrink-0 mt-1 sm:mt-0">
                     {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                   </button>
 
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm border ${
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm border shrink-0 ${
                     unit.mastery >= 85 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                     unit.status === 'IN_PROGRESS' ? 'bg-primary/10 text-primary border-primary/20' :
                     'bg-slate-100 text-slate-500 border-slate-200'
@@ -169,16 +169,16 @@ const AcademicHierarchy = ({
                     U{unit.unitNumber}
                   </div>
 
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-lg font-bold text-main-text">Unit {unit.unitNumber}: {unit.title}</h3>
+                      <h3 className="text-base sm:text-lg font-bold text-main-text">Unit {unit.unitNumber}: {unit.title}</h3>
                       {getStatusBadge(unit.status)}
                     </div>
-                    <p className="text-xs text-secondary-text mt-0.5 max-w-xl truncate">{unit.description}</p>
+                    <p className="text-xs text-secondary-text mt-0.5 line-clamp-2 sm:truncate max-w-xl">{unit.description}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center justify-end gap-4 sm:gap-6 shrink-0">
                   <div className="w-32 hidden sm:block">
                     <div className="flex justify-between text-xs text-secondary-text mb-1">
                       <span>Mastery</span>
