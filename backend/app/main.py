@@ -13,10 +13,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="EduMind AI Backend", lifespan=lifespan)
 
-# Configure CORS
+# Configure CORS (supports local dev, configured FRONTEND_URL, and Vercel deployments)
+frontend_origin = (settings.FRONTEND_URL or "http://localhost:5173").rstrip("/")
+allowed_origins = list({frontend_origin, "http://localhost:5173", "http://localhost:5174"})
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
