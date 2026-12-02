@@ -87,12 +87,12 @@ const LandingPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background scroll-smooth">
+    <div className="min-h-screen bg-background scroll-smooth overflow-x-hidden">
       {/* Navigation Header */}
       <header className="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-primary font-bold text-2xl cursor-pointer" onClick={() => navigate('/')}>
-            <BrainCircuit size={28} className="text-primary" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-primary font-bold text-lg sm:text-2xl cursor-pointer shrink-0" onClick={() => navigate('/')}>
+            <BrainCircuit size={24} className="text-primary sm:w-7 sm:h-7" />
             <span>EduMind AI</span>
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-secondary-text">
@@ -102,32 +102,32 @@ const LandingPage = () => {
             <a href="#features" className="hover:text-primary transition-colors">Features</a>
             <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {!isAuthenticated ? (
               <>
-                <Button variant="outline" onClick={() => navigate('/login')}>Sign In</Button>
-                <Button onClick={() => navigate('/signup')}>Get Started</Button>
+                <Button size="sm" variant="outline" onClick={() => navigate('/login')} className="sm:px-4 sm:py-2">Sign In</Button>
+                <Button size="sm" onClick={() => navigate('/signup')} className="sm:px-4 sm:py-2">Get Started</Button>
               </>
             ) : (
-              <Button onClick={() => navigate('/dashboard')}>Open Dashboard</Button>
+              <Button size="sm" onClick={() => navigate('/dashboard')} className="sm:px-4 sm:py-2">Dashboard</Button>
             )}
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="pt-36 pb-16 px-6">
+      <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-5 sm:mb-6">
+            <Sparkles size={15} />
             <span>Learning that adapts to you.</span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold text-main-text leading-tight mb-6 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-main-text leading-tight mb-5 sm:mb-6 tracking-tight">
             EduMind AI — <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-600 to-indigo-600">Personalized Learning Engine</span>
           </h1>
 
-          <p className="text-xl text-secondary-text mb-10 max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="text-base sm:text-xl text-secondary-text mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed font-normal">
             An AI-powered Python learning platform with interactive lessons, a live code playground, hands-on coding challenges, and a complete online examination system.
           </p>
 

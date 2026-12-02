@@ -200,23 +200,23 @@ const ExamInterface = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Exam Header Bar */}
-      <header className="bg-white border-b border-slate-200 shadow-sm px-4 py-3 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-sm font-bold text-main-text truncate max-w-[300px]">
+      <header className="bg-white border-b border-slate-200 shadow-sm px-3 sm:px-4 py-2.5 sm:py-3 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <h1 className="text-xs sm:text-sm font-bold text-main-text truncate max-w-[150px] sm:max-w-[300px]">
               {attempt.exam_title || attempt.exam_id?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
             </h1>
-            <span className="text-xs font-mono text-secondary-text bg-slate-100 px-2 py-1 rounded">
-              Question {currentIdx + 1} / {questions.length}
+            <span className="text-[11px] sm:text-xs font-mono text-secondary-text bg-slate-100 px-2 py-1 rounded shrink-0">
+              Q{currentIdx + 1}/{questions.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            {saving && <span className="text-xs text-amber-600 font-semibold flex items-center gap-1"><Save size={12} /> Saving...</span>}
-            <div className={`flex items-center gap-2 font-mono font-bold text-base px-4 py-2 rounded-lg ${
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            {saving && <span className="hidden sm:flex text-xs text-amber-600 font-semibold items-center gap-1"><Save size={12} /> Saving...</span>}
+            <div className={`flex items-center gap-1.5 sm:gap-2 font-mono font-bold text-sm sm:text-base px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg ${
               isTimeLow ? 'bg-rose-100 text-rose-700 animate-pulse' : 'bg-slate-100 text-main-text'
             }`}>
-              <Clock size={18} />
+              <Clock size={16} />
               {formatTime(timeRemaining)}
             </div>
           </div>
@@ -224,9 +224,30 @@ const ExamInterface = () => {
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 max-w-7xl mx-auto w-full flex gap-6 p-6">
+      <div className="flex-1 max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-4 sm:gap-6 p-3 sm:p-6">
         {/* Question Area */}
-        <div className="flex-1 space-y-6">
+        <div className="flex-1 min-w-0 space-y-5 sm:space-y-6">
+          {/* Mobile Question Strip */}
+          <div className="lg:hidden bg-white rounded-xl border border-slate-200 p-2.5 flex items-center gap-1.5 overflow-x-auto">
+            {questions.map((q, idx) => {
+              const isAnswered = !!answers[q.id];
+              const isMarked = markedForReview.has(q.id);
+              const isCurrent = idx === currentIdx;
+              let bg = 'bg-slate-100 text-slate-500 border-slate-200';
+              if (isCurrent) bg = 'bg-primary text-white border-primary';
+              else if (isMarked) bg = 'bg-amber-100 text-amber-700 border-amber-300';
+              else if (isAnswered) bg = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+              return (
+                <button
+                  key={q.id}
+                  onClick={() => setCurrentIdx(idx)}
+                  className={`w-8 h-8 rounded-lg border text-xs font-bold shrink-0 ${bg}`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
           {currentQ && (
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
               {/* Question Header */}
@@ -391,7 +412,7 @@ const ExamInterface = () => {
           )}
 
           {/* Navigation Buttons */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               onClick={handlePrevious}
               disabled={currentIdx === 0}

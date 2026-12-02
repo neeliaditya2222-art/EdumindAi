@@ -565,7 +565,7 @@ const LessonView = () => {
               <div className="space-y-4">
                 {/* Top Control Bar & Practice Objective */}
                 <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 p-3.5 rounded-xl">
-                  <p className="text-xs text-secondary-text font-medium flex items-center gap-2 flex-1 min-w-[280px]">
+                  <p className="text-xs text-secondary-text font-medium flex items-center gap-2 flex-1 min-w-0">
                     <Sparkles size={16} className="text-primary shrink-0" />
                     <span>{lesson.independent_practice || "Edit the code snippet below and click 'Run Code' to execute."}</span>
                   </p>
@@ -656,8 +656,8 @@ const LessonView = () => {
                     {/* Editor Container with Synchronized Line Numbers */}
                     <div className={`relative flex rounded-xl border border-slate-800 bg-slate-900 overflow-hidden shadow-inner ${
                       playgroundLayout === 'stacked'
-                        ? (isEditorExpanded ? 'h-[580px]' : 'h-[440px]')
-                        : (isEditorExpanded ? 'h-[740px]' : 'h-[520px]')
+                        ? (isEditorExpanded ? 'h-[420px] sm:h-[580px]' : 'h-[320px] sm:h-[440px]')
+                        : (isEditorExpanded ? 'h-[460px] sm:h-[740px]' : 'h-[340px] sm:h-[520px]')
                     }`}>
                       {/* Line Numbers Gutter */}
                       <div
@@ -732,8 +732,8 @@ const LessonView = () => {
 
                     <div className={`flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 text-slate-200 font-mono text-xs p-4 shadow-inner overflow-hidden ${
                       playgroundLayout === 'stacked'
-                        ? (isEditorExpanded ? 'h-[360px]' : 'h-[260px]')
-                        : (isEditorExpanded ? 'h-[740px]' : 'h-[520px]')
+                        ? (isEditorExpanded ? 'h-[280px] sm:h-[360px]' : 'h-[220px] sm:h-[260px]')
+                        : (isEditorExpanded ? 'h-[360px] sm:h-[740px]' : 'h-[260px] sm:h-[520px]')
                     }`}>
                       <div className="overflow-y-auto flex-1 whitespace-pre-wrap pr-1 space-y-1">
                         {demoOutput ? (

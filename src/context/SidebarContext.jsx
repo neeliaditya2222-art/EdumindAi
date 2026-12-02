@@ -36,6 +36,9 @@ const SidebarContext = createContext({
 export const SidebarProvider = ({ children }) => {
   const [isOpen, setIsOpen] = useState(() => {
     try {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        return false;
+      }
       const saved = localStorage.getItem('edumind_sidebar_open');
       return saved !== null ? JSON.parse(saved) : true;
     } catch {
