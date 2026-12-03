@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
-import { BrainCircuit, Mail, Lock, User, AlertCircle, Loader2 } from 'lucide-react';
+import { BrainCircuit, Mail, Lock, User, AlertCircle, Loader2, ArrowLeft } from 'lucide-react';
 
 const formatFirebaseSignupError = (err) => {
   const code = err?.code || '';
@@ -73,6 +73,15 @@ const Signup = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <div className="max-w-md w-full space-y-8">
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+          className="inline-flex items-center gap-2 text-sm font-medium text-secondary-text hover:text-main-text transition-colors"
+        >
+          <ArrowLeft size={16} />
+          <span>Back</span>
+        </button>
+
         {/* Header */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
